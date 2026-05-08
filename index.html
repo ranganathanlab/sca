@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SCA Workstream — Closure Documents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6ef;
+    --ink: #1a1a1a;
+    --maroon: #8b0000;
+    --blue: #1a5276;
+    --rule: #d6cfc1;
+    --soft: #6b6358;
+    --tile: #f1ebde;
+  }
+  html, body { background: var(--bg); color: var(--ink); }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0;
+    padding: 56px 24px 96px;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  header.title {
+    border-bottom: 2px solid var(--maroon);
+    padding-bottom: 14px;
+    margin-bottom: 28px;
+  }
+  header.title .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--soft);
+    text-transform: uppercase;
+  }
+  header.title h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 6px 0 4px;
+    color: var(--maroon);
+  }
+  p { margin: 12px 0; }
+  ul.docs {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0;
+  }
+  ul.docs li {
+    padding: 14px 18px;
+    background: var(--tile);
+    border-left: 3px solid var(--blue);
+    margin-bottom: 10px;
+  }
+  ul.docs a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  ul.docs a:hover { text-decoration: underline; }
+  ul.docs .meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--soft);
+    margin-top: 2px;
+  }
+  .footer {
+    border-top: 1px solid var(--rule);
+    margin-top: 36px;
+    padding-top: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--soft);
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="title">
+  <div class="label">Ranganathan Lab · Statistical Coupling Analysis</div>
+  <h1>SCA Workstream — Closure Documents</h1>
+</header>
+
+<p>
+This subdirectory hosts closure documents for the Ranganathan Lab's SCA workstream. Each document captures the state of the SCA corpus at a defined phase boundary, plus engineering lessons carried forward to subsequent phases. Documents are immutable once published; corrections happen via supersession in a later closure document.
+</p>
+
+<ul class="docs">
+<li>
+<a href="phase1_closure.html">SCA Pass 2 — Phase 1 Closure</a>
+<div class="meta">2026-05-07 · 18,791 records · single-domain SCA + structural overlay across Pfam-A</div>
+</li>
+</ul>
+
+<div class="footer">
+Source: <a href="https://github.com/ranganathanlab/sca">github.com/ranganathanlab/sca</a>
+</div>
+
+</main>
+</body>
+</html>

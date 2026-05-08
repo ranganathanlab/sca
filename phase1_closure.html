@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SCA Pass 2 — Phase 1 Closure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6ef;
+    --ink: #1a1a1a;
+    --maroon: #8b0000;
+    --blue: #1a5276;
+    --rule: #d6cfc1;
+    --soft: #6b6358;
+    --tile: #f1ebde;
+  }
+  html, body { background: var(--bg); color: var(--ink); }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0;
+    padding: 56px 24px 96px;
+  }
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  header.title {
+    border-bottom: 2px solid var(--maroon);
+    padding-bottom: 14px;
+    margin-bottom: 32px;
+  }
+  header.title .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--soft);
+    text-transform: uppercase;
+  }
+  header.title h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 6px 0 4px;
+    color: var(--maroon);
+  }
+  header.title .meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--soft);
+  }
+  .summary {
+    background: var(--tile);
+    border-left: 3px solid var(--blue);
+    padding: 18px 22px;
+    margin: 28px 0 36px;
+    font-size: 17px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--maroon);
+    margin: 38px 0 12px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--blue);
+    margin: 22px 0 8px;
+  }
+  p { margin: 10px 0; }
+  ol, ul { margin: 10px 0 14px 22px; padding: 0; }
+  li { margin: 8px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 22px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+  }
+  th {
+    font-weight: 700;
+    color: var(--blue);
+    border-bottom: 2px solid var(--blue);
+    background: var(--tile);
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.mono, th.mono { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+  .total-row td {
+    font-weight: 700;
+    border-top: 2px solid var(--rule);
+    border-bottom: none;
+    padding-top: 10px;
+  }
+  code, .mono-inline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13.5px;
+    background: var(--tile);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .lesson-num {
+    color: var(--maroon);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .footer {
+    border-top: 1px solid var(--rule);
+    margin-top: 48px;
+    padding-top: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--soft);
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="title">
+  <div class="label">Ranganathan Lab · Statistical Coupling Analysis</div>
+  <h1>SCA Pass 2 — Phase 1 Closure</h1>
+  <div class="meta">Pfam-A wide single-domain SCA + structural overlay · 2026-05-07</div>
+</header>
+
+<div class="summary">
+Phase 1 of SCA Pass 2 produced 18,791 single-domain SCA records covering the full Pfam-A corpus, each paired with a structural overlay against an experimental or AlphaFold reference. 16,243 records (86.4%) carry a usable structural projection at high or acceptable confidence; the remaining 13.6% lack a sufficiently confident reference and are documented as known coverage gaps.
+</div>
+
+<h2>1. Corpus inventory</h2>
+<p>
+The 18,791 records partition into the original Phase F + Pilot cohort (overlays produced 2026-04-26 against X-ray references) and the Phase 4.5 cohort (alphafold-extended families, processed in this work). The Phase 4.5 records split further by whether SIFTS-mapped sequences survived in the SCA-filtered alignment.
+</p>
+
+<table>
+<thead>
+<tr>
+  <th>Cohort</th>
+  <th>Definition</th>
+  <th class="num">Records</th>
+  <th class="num">Overlay outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Phase F + Pilot</td>
+  <td>CATH-extended families with non-empty <span class="mono-inline">pdb_rows</span></td>
+  <td class="num">6,848</td>
+  <td class="num">overlays from 2026-04-26 retained</td>
+</tr>
+<tr>
+  <td>Phase 4.5 / non-empty <span class="mono-inline">pdb_rows</span></td>
+  <td>Alphafold-extended; SIFTS sequences present</td>
+  <td class="num">2,607</td>
+  <td class="num">overlaid 2026-05-07 (this work)</td>
+</tr>
+<tr>
+  <td>Phase 4.5 / empty <span class="mono-inline">pdb_rows</span></td>
+  <td>Alphafold-extended; no SIFTS sequences in alignment</td>
+  <td class="num">9,330</td>
+  <td class="num">9,311 overlaid (96.4%) via the predicted_rows fallback path; 19 gzip-cache failures recovered</td>
+</tr>
+<tr class="total-row">
+  <td colspan="2">Phase 1 total</td>
+  <td class="num">18,791</td>
+  <td class="num">100% paired with .measure.json</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+All 9,330 records in the empty-<span class="mono-inline">pdb_rows</span> cohort were dispatched through the Fork-3-patched <span class="mono-inline">phase2b_run_sca.py</span>, which now emits a <span class="mono-inline">predicted_rows</span> field carrying the rep_acc gapped row in SCA-filtered coordinates. 8,998 entries (96.4%) carry a populated AlphaFold reference row; 332 (3.6%) carry an empty <span class="mono-inline">predicted_rows: {}</span> for legitimate reasons enumerated in §5.
+</p>
+
+<h2>2. Reference and tier distributions</h2>
+
+<table>
+<thead>
+<tr>
+  <th>reference_source</th>
+  <th class="num">Records</th>
+  <th class="num">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>alphafold</td><td class="num">10,982</td><td class="num">58.4%</td></tr>
+<tr><td>experimental</td><td class="num">6,421</td><td class="num">34.2%</td></tr>
+<tr><td>none (no usable reference)</td><td class="num">1,388</td><td class="num">7.4%</td></tr>
+<tr class="total-row"><td>total</td><td class="num">18,791</td><td class="num">100.0%</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr>
+  <th>tier</th>
+  <th>Description</th>
+  <th class="num">Records</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>predicted_high</td><td>AF model, envelope mean pLDDT &gt; 80</td><td class="num">7,198</td></tr>
+<tr><td>high</td><td>X-ray, resolution ≤ 2.5 Å</td><td class="num">5,487</td></tr>
+<tr><td>predicted_acceptable</td><td>AF model, envelope mean pLDDT 60–80</td><td class="num">2,624</td></tr>
+<tr><td>acceptable</td><td>X-ray, resolution 2.5–3.0 Å</td><td class="num">934</td></tr>
+<tr><td>predicted_low</td><td>AF model, envelope mean pLDDT ≤ 60 or rep filtered</td><td class="num">1,160</td></tr>
+<tr><td>(none)</td><td>No reference selected</td><td class="num">1,388</td></tr>
+<tr class="total-row"><td colspan="2">total</td><td class="num">18,791</td></tr>
+</tbody>
+</table>
+
+<p>
+<b>Combined coverage with usable structural projection:</b> 7,198 + 5,487 + 2,624 + 934 = <b>16,243 records (86.4%)</b> at high or acceptable confidence in either reference type.
+</p>
+
+<h2>3. Path D engineering summary</h2>
+
+<h3>Diagnostic</h3>
+<p>
+The 9,330 Phase 4.5 records with empty <span class="mono-inline">pdb_rows</span> were the architectural gap blocking overlay coverage of that cohort. These are families without any SIFTS-mapped sequence surviving in the SCA-filtered alignment, so the existing overlay pipeline — which keys the alignment-to-structure mapping (ATS) off entries in <span class="mono-inline">pdb_rows</span> — had nothing to work with. The records carried full ICs and all per-sequence motifs, but the overlay pass produced empty <span class="mono-inline">positions_pdb</span> arrays and degenerate connectivity values for every IC.
+</p>
+
+<h3>Fork 3 dispatch patch</h3>
+<p>
+A 27-line addition to <span class="mono-inline">phase2b_run_sca.py</span> on Midway3 emits a new <span class="mono-inline">predicted_rows: {f"{rep_acc}_A": "&lt;gapped_row&gt;"}</span> field on the result dict for every Phase 4.5 family. The captured row is taken directly from <span class="mono-inline">alg_filt</span> — the same post-<span class="mono-inline">filterPos</span> matrix that defines <span class="mono-inline">selpos</span> and the IC <span class="mono-inline">positions_msa</span> indices — so the row, the selpos, and the IC indices are coordinate-consistent by construction. Phase F families receive an empty <span class="mono-inline">predicted_rows: {}</span>, preserving backward compatibility.
+</p>
+
+<h3>Overlay script gzip-detection patch</h3>
+<p>
+<span class="mono-inline">parse_pdb_chain_with_bfactor</span> in <span class="mono-inline">phase4_measure_structure.py</span> was extended with a 2-byte magic-header sniff. When the cached AFDB file's first two bytes equal <span class="mono-inline">0x1f 0x8b</span> the function opens it via <span class="mono-inline">gzip.open()</span>; otherwise it opens as plain text. Recovered the 19 gzipped-cache failures that surfaced in the 9,330-cohort overlay pass without any other change.
+</p>
+
+<h3>Net effect</h3>
+<p>
+9,330 Phase 4.5 records gained overlay capability. Of those, 8,998 (96.4%) carry a populated AlphaFold reference row that the overlay script can use as ATS source. The remaining 332 (3.6%) carry <span class="mono-inline">predicted_rows: {}</span> for one of four legitimate categories enumerated below; those records route correctly through the existing <span class="mono-inline">predicted_low</span> / no-overlay path.
+</p>
+
+<h3>Engineering wall-clock</h3>
+<p>
+The Fork 3 patch development plus bulk dispatch including bridge serialization debugging took ~36 hours wall-clock across 2026-05-05 through 2026-05-07; the underlying SCA factory and structural overlay computation accounts for ~75 minutes of that total. The remainder was the SLURM <span class="mono-inline">MaxSubmitPU</span> diagnosis chain across four bridge-patch iterations and the ancillary cleanup (failed-batch regeneration, scratch hygiene, UniProt seqdb backfill). The lessons captured in §6 are the durable output of that chain.
+</p>
+
+<h2>4. Reproducibility check</h2>
+<p>
+Probe runs on PF01845 (Phase 4.5, no SIFTS) and PF00595 (Phase F, 334 SIFTS rows) confirmed the patched dispatch reproduces SCA records bit-for-bit against pre-patch state. The Fork 3 patch adds the <span class="mono-inline">predicted_rows</span> field; all other fields — <span class="mono-inline">selpos</span>, eigenvalues, IC compositions, per_sequence ic_motifs — are identical to the pre-Fork 3 dispatch output. The probe also confirmed that <span class="mono-inline">predicted_rows["D9SJ91_A"][p]</span> for each <span class="mono-inline">p</span> in <span class="mono-inline">ic.positions_msa</span> reproduces the corresponding <span class="mono-inline">ic_motifs</span> string exactly, across all four robust ICs of PF01845 (FMNLVVA, ---R-LVP, -S-YRG-, -TGTLD-LLA).
+</p>
+
+<h2>5. Coverage gap analysis</h2>
+
+<h3>5.1 The 332 empty-predicted_rows cohort</h3>
+<p>
+For 332 of the 9,330 records, <span class="mono-inline">predicted_rows</span> is present but the dict is empty. The breakdown:
+</p>
+<table>
+<thead>
+<tr><th>Decision category</th><th>Description</th><th class="num">Count</th></tr>
+</thead>
+<tbody>
+<tr><td>extend</td><td>Rep_acc was nominally chosen but pruned by <span class="mono-inline">filterSeq</span></td><td class="num">155</td></tr>
+<tr><td>afdb_low_confidence</td><td>AF model below pLDDT threshold; rep not used</td><td class="num">97</td></tr>
+<tr><td>afdb_no_extension</td><td>No extension applied; rep not added to alignment</td><td class="num">62</td></tr>
+<tr><td>extend_capped</td><td>Extension capped at envelope boundary; rep dropped</td><td class="num">18</td></tr>
+<tr class="total-row"><td colspan="2">total</td><td class="num">332</td></tr>
+</tbody>
+</table>
+<p>
+Each of these is a correct outcome of the dispatch logic, not a failure. The overlay script's <span class="mono-inline">predicted_low</span> / no-overlay path handles them: an overlay record is still produced with <span class="mono-inline">resolution_tier: "predicted_low"</span>; <span class="mono-inline">connectivity</span> values for these records are reported but uninformative.
+</p>
+
+<h3>5.2 The 1,160 predicted_low cohort</h3>
+<p>
+1,160 records have an AlphaFold reference assigned but with envelope pLDDT ≤ 60, or no usable rep available at the SCA stage. <span class="mono-inline">positions_pdb</span> is null for these records and the overlay carries no residue-level structural information; <span class="mono-inline">connectivity</span> is reported but biophysically uninformative. These are real coverage holes — the families exist in the SCA corpus but cannot be projected onto a reliable structural reference. The records remain in the corpus as informational entries.
+</p>
+
+<h3>5.3 The 1,388 no-reference cohort</h3>
+<p>
+1,388 records have no reference of either kind: no SIFTS-mapped X-ray PDB and no usable AlphaFold rep. These are families where the AF rep_acc selection step did not yield an acceptable model and SIFTS mapping was already empty. Candidates for v2 enrichment via a Pfam-wide PDB rescan against newer SIFTS releases or relaxed AF inclusion criteria (e.g., chain-A pLDDT segment scoring rather than envelope-mean cutoffs).
+</p>
+
+<h2>6. v2 engineering lessons</h2>
+<p>
+Pulled from the post-pilot patch queue captured during Path D execution.
+</p>
+<ol>
+<li>
+<span class="lesson-num">1.</span>
+Bash daemons cache parsed scripts in memory; editing the script on disk does not propagate to a running daemon's loop body. Document an explicit <span class="mono-inline">pkill + cron-respawn</span> procedure as part of every v2 daemon deployment, and add a <span class="mono-inline">script_sha256</span> log entry at daemon startup so a single <span class="mono-inline">grep script_sha256 bridge_env_fix.log | tail -1</span> answers what code the running daemon is actually executing.
+</li>
+<li>
+<span class="lesson-num">2.</span>
+SLURM <span class="mono-inline">MaxSubmitPU</span> counts every job state including <span class="mono-inline">CG</span> and <span class="mono-inline">CD</span>-within-<span class="mono-inline">MinJobAge</span>, not just <span class="mono-inline">PENDING</span> + <span class="mono-inline">RUNNING</span>. Throttles that read <span class="mono-inline">squeue -t PENDING,RUNNING</span> consistently undercount and let bursts slip past the QOS limit. Always use <span class="mono-inline">squeue -t all</span> for QOS-aware throttling.
+</li>
+<li>
+<span class="lesson-num">3.</span>
+Hold-after-submit (a hard <span class="mono-inline">sleep</span> ≥ <span class="mono-inline">MinJobAge</span> + drain time) is more robust than queue-depth checks alone. The 7-minute sleep after every successful <span class="mono-inline">sbatch</span> was the structural fix that closed the QOS-leak issue across waves 1–4 of the bulk dispatch.
+</li>
+<li>
+<span class="lesson-num">4.</span>
+The dispatch bridge has no architectural dependence on Midway3 specifically; it runs equivalently on any login node with shared filesystem access and a <span class="mono-inline">sbatch</span> binary on PATH. The <span class="mono-inline">beagle3-login3</span> host worked in production for the full bulk run. Should be the design baseline for v2 — Midway3-vs-Beagle3 is a deployment choice, not a structural one.
+</li>
+<li>
+<span class="lesson-num">5.</span>
+Multi-bridge configurations require explicit coordination. When two daemons share <span class="mono-inline">dispatch_queue/</span> via <span class="mono-inline">rsync --remove-source-files</span>, both can race to claim files; race-loser writes a stale failure status. Single-bridge-per-tailnet is the safest default; a multi-bridge design should use a SQLite or filesystem-lock arbiter rather than relying on rsync atomicity.
+</li>
+<li>
+<span class="lesson-num">6.</span>
+Tailscale ACL hygiene plus emergency keys: an RCC SSH outage during the bridge fix burned several hours of debugging time because the patched bridge script could not be deployed without going through Midway3 directly. Maintaining authorized keys on EC2 and Spark 1 for the <span class="mono-inline">ranganathanr</span> account would convert future bridge fixes from multi-hour into multi-minute operations.
+</li>
+<li>
+<span class="lesson-num">7.</span>
+Alignment provenance must be persisted at dispatch time. Phase 4.5's cached alignments, dispatch-time UniProt seqdb hash, and tool versions (FAMSA, MAFFT, scaTools) were not preserved, which made local Spark 1 replay (Fork 1) impossible — the regenerated alignment had <span class="mono-inline">n_positions=97</span> vs the original 98 due to MAFFT/scaTools version skew, sufficient to mis-select sector positions and break <span class="mono-inline">ic_motifs</span> reproduction across all four ICs of the test family. Future SCA dispatches should snapshot post-FAMSA, post-<span class="mono-inline">filterPos</span> rows along with tool fingerprints into the SCA record metadata, and the canonical alignment caches should be retained for at least one major-version cycle.
+</li>
+<li>
+<span class="lesson-num">8.</span>
+Overlay-quality measurement is much cheaper than the original scope estimate. The 9,330-family overlay completed in 28 minutes wall-clock at 12 workers across two Sparks; the followup 2,626-family pass in 8 minutes. The original 12–18 hour estimate was conservative by an order of magnitude. Useful update for v2 wall-clock planning and downstream consumers who can now treat overlay regeneration as on-demand rather than overnight-batch.
+</li>
+</ol>
+
+<h3>Pre-existing items preserved from prior closure notes</h3>
+<ul>
+<li>
+<span class="mono-inline">match_pdb_rows_to_structures</span> envelope-range filter is too strict for partial-overlap matches. Affects the 1dle, 1MXR (RNR R2), 1GYC (laccase) class. SIFTS envelope must currently match Pfam envelope tightly; should relax to allow partial-overlap matches with lower priority weighting.
+</li>
+<li>
+264 SVD non-convergence families. Numerical limit, not fixable at the SCA-pipeline level. Documented as a known coverage gap.
+</li>
+<li>
+~4,900 too-few-sequences families. Genuine data limit; below <span class="mono-inline">MIN_SEQS</span>=50. Documented as a known coverage gap.
+</li>
+<li>
+Polaris Pfam-A.full transfer incomplete (70 GB). Operational, not blocking. Required for Phase 2 if multidomain dispatches route to Polaris instead of Midway3.
+</li>
+<li>
+ATS does not currently handle non-canonical residues. Affects fluorescent proteins (CRO chromophore at residues 65–67), heme proteins (HEM-coordinated His), pyridoxal enzymes (LLP Schiff-base lysines), phosphorylated kinases (SEP/TPO at activation loops), and modified ribosomal proteins. Chromophore and cofactor positions are systematically excluded from the structural overlay; affected families should carry methodological notes in their reports.
+</li>
+<li>
+<span class="mono-inline">filterPos</span> can remove biologically critical columns when cross-subfamily MSA heterogeneity creates apparent gappiness. Observed in PF01353 chromophore positions. Possible fixes: per-family curated MSAs for chemistry-bearing families, or adjusted gap-threshold per family size.
+</li>
+<li>
+<span class="mono-inline">dispatch_log.sqlite</span> on EC2 has been stale at 4 rows since 2026-04-21. The current bridge-daemon model writes to <span class="mono-inline">dispatch_status_processed/</span> JSONs rather than the SQLite log. Worth re-wiring so a single SELECT answers "what is the state of every dispatch" rather than scanning a directory.
+</li>
+</ul>
+
+<h2>7. What's next</h2>
+<ol>
+<li>
+<b>Phase 2 — multidomain inter-IC factory.</b> Computes the cross-domain coupling matrix ρ<sup>AB</sup> between every pair of co-occurring Pfam families with completed Phase 1 SCA, using sequence-mode correlations across the shared sequence index. The mathematical framework and per-pair data product schema are specified in <span class="mono-inline">PFAM_WIDE_SCA_HANDOFF.md</span> §4 (data product) and §6.4 (Loss family C math), with the didactic walkthrough in <span class="mono-inline">23_inter_ic_coevolution.html</span>. Initial pilot family is laccase (PF07732 D1 × PF00394 D2 × PF07731 D3); the trinuclear-Cu architecture is the falsifiable target, and the existing joint-SCA result on laccase is the validation reference.
+</li>
+<li>
+<b>Track A — agentic SCA platform bootstrap.</b> Deferred until Phase 2 closes, since Phase 2 records will flow through the same agentic interface. Bootstrap document is <span class="mono-inline">AGENTIC_SCA_PLATFORM_HANDOFF.md</span>; three-family demo target PF00595 (PDZ), PF00089 (S1A), PF00501 (AMP-binding).
+</li>
+<li>
+<b>Track B — BioM3 Run 2 corpus development.</b> Deferred until Phase 2 closes, since the inter-IC factory output (per-protein inter-IC signatures <b>g</b><sub>p</sub><sup>(A,B)</sup>) is the structured signal Loss family C consumes for multidomain training. Loss family A and B can be designed in parallel with Phase 2 if useful.
+</li>
+</ol>
+<p>
+Phase 1 outputs are immutable from this point forward. Phase 2 and Track A/B work that consumes Phase 1 records can pin to the current corpus state.
+</p>
+
+<div class="footer">
+Phase 1 corpus: 18,791 records · 16,243 (86.4%) with usable structural projection · default_reference_pdb.tsv regenerated 2026-05-07 with full schema (reference_source, tier, ats_mapping_quality) · backups retained at <span class="mono-inline">pfam_results_pre_path_d/</span> and <span class="mono-inline">default_reference_pdb.pre_path_d_*.tsv</span> · document edit pass 2, 2026-05-08
+</div>
+
+</main>
+</body>
+</html>
